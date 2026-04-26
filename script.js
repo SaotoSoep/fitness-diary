@@ -3,6 +3,8 @@ const DB_VERSION = 1;
 const STORE_WORKOUTS = "workouts";
 const STORE_EXERCISES = "exercises";
 const STORE_SETS = "sets";
+const LANG_STORAGE_KEY = "fitness-dagboek-lang";
+const DEFAULT_LANG = "nl";
 
 const EXERCISE_PALETTE = [
   "#7ee0c5",
@@ -26,12 +28,232 @@ const DEFAULT_EXERCISES = [
   { name: "Cable Crunch", muscleGroup: "Core", symbol: "CC", accent: "#72e1a9" },
 ];
 
+const I18N = {
+  nl: {
+    meta: {
+      title: "Fitness Dagboek",
+      description:
+        "Fitness Dagboek - een privé webapp om workouts, sets, reps, gewicht, intensity en notities bij te houden.",
+    },
+    hero: {
+      eyebrow: "Privé fitness tracker",
+      title: "Fitness Dagboek",
+      copy: "Log je workouts, bewaar per oefening sets, reps, gewicht, intensity en notities, en houd je progressie lokaal bij in de browser.",
+    },
+    buttons: {
+      newWorkout: "Nieuwe training",
+      exportJson: "Export JSON",
+      exportCsv: "Export CSV",
+      completeWorkout: "Afronden",
+      reopenWorkout: "Heropen",
+      duplicateWorkout: "Kopieer",
+      newExercise: "Nieuwe oefening",
+      addExercise: "Toevoegen",
+      goToExercises: "Naar oefeningen",
+      openWorkout: "Openen",
+      deleteWorkout: "Verwijderen",
+      importJson: "Import JSON",
+      resetAll: "Reset alles",
+      close: "Sluiten",
+      removeExercise: "Verwijderen",
+      addSet: "+ Set",
+      deleteSet: "Set verwijderen",
+    },
+    labels: {
+      saved: "Lokaal opgeslagen",
+      language: "Taal",
+      offline: "Offline-ready",
+      browserDb: "Browser database",
+      exercises: "Oefeningen",
+      library: "Bibliotheek",
+      search: "Zoeken",
+      newExercise: "Nieuwe oefening",
+      muscleGroup: "Spiergroep",
+      reps: "Reps",
+      weight: "Gewicht",
+      notes: "Notities",
+      activeWorkout: "Actieve training",
+      workout: "Training",
+      title: "Titel",
+      date: "Datum",
+      workoutNotes: "Workout notities",
+      logbook: "Logboek",
+      history: "Geschiedenis",
+      recentWorkouts: "Recente trainingen",
+      backup: "Backup",
+      trainingCount: "Trainingen",
+      setCount: "Sets",
+      volume: "Volume",
+      intensity: "Intensity",
+      customExercise: "Custom oefening",
+      standardExercise: "Standaard oefening",
+      draft: "Draft",
+      completed: "Voltooid",
+      noExercisesCustom: "Geen custom oefening gevonden. Voeg er zelf een toe via het formulier hierboven.",
+      noExercisesSearch: "Geen oefening gevonden. Probeer een andere zoekterm.",
+      noActiveWorkout: "Er is nog geen training geopend.",
+      noActiveWorkoutHint: "Start een nieuwe training of open een eerdere uit de geschiedenis.",
+      noWorkoutExercises: "Voeg een oefening toe om te beginnen.",
+      noWorkoutExercisesHint: "Gebruik de bibliotheek links om je workout op te bouwen.",
+      libraryHelp: "Klik in de bibliotheek op een oefening om die toe te voegen aan de training.",
+      backupHelp: "Je data blijft lokaal in de browser. Exporteren is slim als extra veiligheidsnet.",
+      noSets: "Nog geen sets gelogd",
+      setsLogged: "sets gelogd",
+      readyToLog: "{name} is klaar om te loggen. Voeg sets, reps, gewicht en intensity toe.",
+      notFound: "Oefening niet gevonden",
+      noWorkouts: "Nog geen trainingen opgeslagen.",
+      noNotes: "Geen notities",
+      defaultWorkoutPrefix: "Training",
+      copySuffix: " - kopie",
+      latestWorkout: "Laatste training {date}",
+      noLatestWorkout: "Nog geen training",
+      workoutCountHint: "Opgeslagen in deze browser",
+      setCountHint: "Totaal gelogde sets",
+      volumeHint: "Reps x gewicht",
+      dataSaved: "Lokaal opgeslagen",
+      newWorkoutStarted: "Nieuwe training gestart",
+      workoutCompleted: "Training afgerond",
+      workoutReopened: "Training weer opengezet",
+      workoutDuplicated: "Training gekopieerd",
+      workoutOpened: "Training geopend",
+      workoutSaved: "Training opgeslagen",
+      exerciseAddedToWorkout: "Oefening toegevoegd aan training",
+      exerciseAdded: "Oefening toegevoegd",
+      exerciseExists: "Oefening bestaat al",
+      setAdded: "Set toegevoegd",
+      exerciseRemoved: "Oefening verwijderd",
+      setRemoved: "Set verwijderd",
+      setSaved: "Set opgeslagen",
+      workoutDeleted: "Training verwijderd",
+      dataReset: "Data gereset",
+      importDone: "Import voltooid",
+      exportJsonDone: "JSON geexporteerd",
+      exportCsvDone: "CSV geexporteerd",
+      opstartMislukt: "Opstart mislukt",
+      loadErrorTitle: "Kon de app niet laden",
+      loadErrorBody:
+        "Er ging iets mis bij het openen van de database. Open de browserconsole voor de foutmelding.",
+      loadErrorHelp: "Open de browserconsole voor de foutmelding.",
+      confirmDeleteWorkout: 'Weet je zeker dat je "{title}" wilt verwijderen?',
+    },
+  },
+  en: {
+    meta: {
+      title: "Fitness Diary",
+      description:
+        "Fitness Diary - a private web app for tracking workouts, sets, reps, weight, intensity, and notes.",
+    },
+    hero: {
+      eyebrow: "Private fitness tracker",
+      title: "Fitness Diary",
+      copy: "Log your workouts, keep sets, reps, weight, intensity, and notes per exercise, and store your progress locally in the browser.",
+    },
+    buttons: {
+      newWorkout: "New workout",
+      exportJson: "Export JSON",
+      exportCsv: "Export CSV",
+      completeWorkout: "Complete",
+      reopenWorkout: "Reopen",
+      duplicateWorkout: "Duplicate",
+      newExercise: "New exercise",
+      addExercise: "Add",
+      goToExercises: "Go to exercises",
+      openWorkout: "Open",
+      deleteWorkout: "Delete",
+      importJson: "Import JSON",
+      resetAll: "Reset all",
+      close: "Close",
+      removeExercise: "Remove",
+      addSet: "+ Set",
+      deleteSet: "Delete set",
+    },
+    labels: {
+      saved: "Saved locally",
+      language: "Language",
+      offline: "Offline-ready",
+      browserDb: "Browser database",
+      exercises: "Exercises",
+      library: "Library",
+      search: "Search",
+      newExercise: "New exercise",
+      muscleGroup: "Muscle group",
+      reps: "Reps",
+      weight: "Weight",
+      notes: "Notes",
+      activeWorkout: "Active workout",
+      workout: "Workout",
+      title: "Title",
+      date: "Date",
+      workoutNotes: "Workout notes",
+      logbook: "Logbook",
+      history: "History",
+      recentWorkouts: "Recent workouts",
+      backup: "Backup",
+      trainingCount: "Workouts",
+      setCount: "Sets",
+      volume: "Volume",
+      intensity: "Intensity",
+      customExercise: "Custom exercise",
+      standardExercise: "Standard exercise",
+      draft: "Draft",
+      completed: "Completed",
+      noExercisesCustom: "No custom exercises found. Add one using the form above.",
+      noExercisesSearch: "No exercise found. Try a different search term.",
+      noActiveWorkout: "No workout is open yet.",
+      noActiveWorkoutHint: "Start a new workout or open an older one from history.",
+      noWorkoutExercises: "Add an exercise to get started.",
+      noWorkoutExercisesHint: "Use the library on the left to build your workout.",
+      libraryHelp: "Click an exercise in the library to add it to the workout.",
+      backupHelp: "Your data stays local in the browser. Exporting is a smart extra safety net.",
+      noSets: "No sets logged yet",
+      setsLogged: "sets logged",
+      readyToLog: "{name} is ready to log. Add sets, reps, weight, and intensity.",
+      notFound: "Exercise not found",
+      noWorkouts: "No workouts saved yet.",
+      noNotes: "No notes",
+      defaultWorkoutPrefix: "Workout",
+      copySuffix: " - copy",
+      latestWorkout: "Latest workout {date}",
+      noLatestWorkout: "No workout yet",
+      workoutCountHint: "Saved in this browser",
+      setCountHint: "Total logged sets",
+      volumeHint: "Reps x weight",
+      dataSaved: "Saved locally",
+      newWorkoutStarted: "New workout started",
+      workoutCompleted: "Workout completed",
+      workoutReopened: "Workout reopened",
+      workoutDuplicated: "Workout duplicated",
+      workoutOpened: "Workout opened",
+      workoutSaved: "Workout saved",
+      exerciseAddedToWorkout: "Exercise added to workout",
+      exerciseAdded: "Exercise added",
+      exerciseExists: "Exercise already exists",
+      setAdded: "Set added",
+      exerciseRemoved: "Exercise removed",
+      setRemoved: "Set removed",
+      setSaved: "Set saved",
+      workoutDeleted: "Workout deleted",
+      dataReset: "Data reset",
+      importDone: "Import complete",
+      exportJsonDone: "JSON exported",
+      exportCsvDone: "CSV exported",
+      opstartMislukt: "Startup failed",
+      loadErrorTitle: "Could not load the app",
+      loadErrorBody: "Something went wrong while opening the database. Open the browser console for the error message.",
+      loadErrorHelp: "Open the browser console for the error message.",
+      confirmDeleteWorkout: 'Are you sure you want to delete "{title}"?',
+    },
+  },
+};
+
 const els = {
   statsGrid: document.getElementById("stats-grid"),
   saveStatus: document.getElementById("save-status"),
   exerciseCount: document.getElementById("exercise-count"),
   historyCount: document.getElementById("history-count"),
   workoutHeading: document.getElementById("workout-heading"),
+  appHeading: document.getElementById("app-heading"),
+  heroCopy: document.getElementById("hero-copy"),
   exerciseSearch: document.getElementById("exercise-search"),
   exerciseForm: document.getElementById("exercise-form"),
   exerciseName: document.getElementById("exercise-name"),
@@ -53,6 +275,7 @@ const els = {
   scrollLibraryBtn: document.getElementById("scroll-library-btn"),
   libraryPanel: document.querySelector(".library-panel"),
   workoutPanel: document.querySelector(".workout-panel"),
+  languageButtons: Array.from(document.querySelectorAll("[data-lang-choice]")),
 };
 
 const state = {
@@ -62,31 +285,21 @@ const state = {
   sets: [],
   activeWorkoutId: null,
   search: "",
+  lang: loadLanguage(),
   saving: false,
 };
 
-const dateFormatter = new Intl.DateTimeFormat("nl-NL", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-});
-
-const compactDateFormatter = new Intl.DateTimeFormat("nl-NL", {
-  day: "numeric",
-  month: "short",
-});
-
 bootstrap().catch((error) => {
   console.error(error);
-  els.saveStatus.textContent = "Opstart mislukt";
+  els.saveStatus.textContent = t("labels.opstartMislukt");
   els.saveStatus.style.background = "rgba(255, 107, 107, 0.16)";
   els.saveStatus.style.borderColor = "rgba(255, 107, 107, 0.24)";
   els.saveStatus.style.color = "#ffd5d5";
-  els.workoutHeading.textContent = "Kon de app niet laden";
+  els.workoutHeading.textContent = t("labels.loadErrorTitle");
   els.activeExercises.innerHTML = `
     <div class="empty-state">
-      <strong>Er ging iets mis bij het openen van de database.</strong>
-      <p class="card-hint">Open de browserconsole voor de foutmelding. Als je wilt, kan ik dit straks ook omzetten naar een exporteerbaar bugrapport.</p>
+      <strong>${t("labels.loadErrorTitle")}</strong>
+      <p class="card-hint">${t("labels.loadErrorHelp")}</p>
     </div>
   `;
 });
@@ -96,25 +309,22 @@ async function bootstrap() {
   await seedExercisesIfNeeded();
   await hydrate();
 
-  if (!state.workouts.length) {
-    const workout = await createWorkoutRecord(makeFreshWorkoutData());
-    state.workouts.unshift(workout);
-    state.activeWorkoutId = workout.id;
-  } else {
+  if (state.workouts.length) {
     const draft = state.workouts.find((workout) => workout.status === "draft");
     if (draft) {
       state.activeWorkoutId = draft.id;
     } else {
-      const workout = await createWorkoutRecord(makeFreshWorkoutData());
-      state.workouts.unshift(workout);
-      state.activeWorkoutId = workout.id;
+      state.activeWorkoutId = state.workouts[0]?.id ?? null;
     }
+  } else {
+    state.activeWorkoutId = null;
   }
 
   bindEvents();
+  applyTranslations();
   await refresh();
   renderAll();
-  setSaveStatus("Lokaal opgeslagen");
+  setSaveStatus(t("labels.dataSaved"));
   registerServiceWorker();
 }
 
@@ -183,16 +393,11 @@ async function hydrate() {
 async function refresh() {
   await hydrate();
 
-  if (!state.workouts.length) {
-    const workout = await createWorkoutRecord(makeFreshWorkoutData());
-    state.workouts.unshift(workout);
-    state.activeWorkoutId = workout.id;
-  }
-
   if (!state.activeWorkoutId || !state.workouts.some((workout) => workout.id === state.activeWorkoutId)) {
     state.activeWorkoutId = state.workouts[0]?.id ?? null;
   }
 
+  applyTranslations();
   renderAll();
 }
 
@@ -202,6 +407,12 @@ function bindEvents() {
     renderExerciseList();
   });
 
+  for (const button of els.languageButtons) {
+    button.addEventListener("click", () => {
+      setLanguage(button.dataset.langChoice);
+    });
+  }
+
   els.exerciseForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -209,6 +420,20 @@ function bindEvents() {
     const muscleGroup = els.exerciseGroup.value.trim() || "Custom";
 
     if (!name) {
+      return;
+    }
+
+    const existingExercise = findExerciseByName(name);
+    if (existingExercise) {
+      const workout = getActiveWorkout();
+      if (workout) {
+        await addExerciseToWorkout(workout.id, existingExercise.id);
+      }
+
+      els.exerciseForm.reset();
+      els.exerciseName.focus();
+      await refresh();
+      setSaveStatus(t("labels.exerciseExists"));
       return;
     }
 
@@ -242,7 +467,7 @@ function bindEvents() {
     }
 
     await refresh();
-    setSaveStatus("Oefening toegevoegd");
+    setSaveStatus(t("labels.exerciseAdded"));
   });
 
   els.workoutTitle.addEventListener("input", async (event) => {
@@ -261,7 +486,7 @@ function bindEvents() {
     const workout = await createWorkoutRecord(makeFreshWorkoutData());
     state.activeWorkoutId = workout.id;
     await refresh();
-    setSaveStatus("Nieuwe training gestart");
+    setSaveStatus(t("labels.newWorkoutStarted"));
   });
 
   els.completeWorkoutBtn.addEventListener("click", async () => {
@@ -273,7 +498,7 @@ function bindEvents() {
     const nextStatus = workout.status === "completed" ? "draft" : "completed";
     await updateWorkoutRecord(workout.id, { status: nextStatus });
     await refresh();
-    setSaveStatus(nextStatus === "completed" ? "Training afgerond" : "Training weer opengezet");
+    setSaveStatus(nextStatus === "completed" ? t("labels.workoutCompleted") : t("labels.workoutReopened"));
   });
 
   els.duplicateWorkoutBtn.addEventListener("click", async () => {
@@ -285,7 +510,7 @@ function bindEvents() {
     const copy = await duplicateWorkout(workout);
     state.activeWorkoutId = copy.id;
     await refresh();
-    setSaveStatus("Training gekopieerd");
+    setSaveStatus(t("labels.workoutDuplicated"));
   });
 
   els.exportJsonBtn.addEventListener("click", exportJson);
@@ -294,7 +519,7 @@ function bindEvents() {
   els.importFile.addEventListener("change", handleImport);
 
   els.resetDataBtn.addEventListener("click", async () => {
-    const confirmed = confirm("Weet je zeker dat je alle lokale data wilt wissen? Dit is niet terug te draaien.");
+    const confirmed = confirm(state.lang === "en" ? "Are you sure you want to erase all local data? This cannot be undone." : "Weet je zeker dat je alle lokale data wilt wissen? Dit is niet terug te draaien.");
     if (!confirmed) {
       return;
     }
@@ -302,7 +527,7 @@ function bindEvents() {
     await clearAllData();
     await seedExercisesIfNeeded();
     await refresh();
-    setSaveStatus("Data gereset");
+    setSaveStatus(t("labels.dataReset"));
   });
 
   els.scrollLibraryBtn.addEventListener("click", () => {
@@ -318,7 +543,7 @@ function bindEvents() {
     if (button.dataset.action === "add-exercise") {
       await addExerciseToWorkout(state.activeWorkoutId, button.dataset.exerciseId);
       await refresh();
-      setSaveStatus("Oefening toegevoegd aan training");
+      setSaveStatus(t("labels.exerciseAddedToWorkout"));
     }
   });
 
@@ -333,26 +558,26 @@ function bindEvents() {
     if (action === "add-set") {
       await addSetToExercise(workoutId, exerciseId);
       await refresh();
-      setSaveStatus("Set toegevoegd");
+      setSaveStatus(t("labels.setAdded"));
       return;
     }
 
     if (action === "remove-exercise") {
-      const confirmed = confirm("Oefening uit deze training verwijderen?");
+      const confirmed = confirm(state.lang === "en" ? "Remove this exercise from the workout?" : "Oefening uit deze training verwijderen?");
       if (!confirmed) {
         return;
       }
 
       await removeExerciseFromWorkout(workoutId, exerciseId);
       await refresh();
-      setSaveStatus("Oefening verwijderd");
+      setSaveStatus(t("labels.exerciseRemoved"));
       return;
     }
 
     if (action === "delete-set") {
       await deleteSet(setId);
       await refresh();
-      setSaveStatus("Set verwijderd");
+      setSaveStatus(t("labels.setRemoved"));
     }
   });
 
@@ -364,7 +589,7 @@ function bindEvents() {
 
     if (input.dataset.setField) {
       await updateSetField(input.dataset.setId, input.dataset.setField, input.value);
-      setSaveStatus("Set opgeslagen");
+      setSaveStatus(t("labels.setSaved"));
       return;
     }
 
@@ -382,7 +607,24 @@ function bindEvents() {
     if (button.dataset.action === "open-workout") {
       state.activeWorkoutId = button.dataset.workoutId;
       await refresh();
-      setSaveStatus("Training geopend");
+      setSaveStatus(t("labels.workoutOpened"));
+      return;
+    }
+
+    if (button.dataset.action === "delete-workout") {
+      const workout = state.workouts.find((item) => item.id === button.dataset.workoutId);
+      if (!workout) {
+        return;
+      }
+
+      const confirmed = confirm(t("labels.confirmDeleteWorkout", { title: workout.title || t("labels.workout") }));
+      if (!confirmed) {
+        return;
+      }
+
+      await removeWorkoutRecord(workout.id);
+      await refresh();
+      setSaveStatus(t("labels.workoutDeleted"));
     }
   });
 }
@@ -392,8 +634,58 @@ function renderAll() {
   renderExerciseList();
   renderActiveWorkout();
   renderHistory();
-  els.exerciseCount.textContent = `${state.exercises.length} oefeningen`;
-  els.historyCount.textContent = `${state.workouts.length} trainingen`;
+  els.exerciseCount.textContent = `${state.exercises.filter((exercise) => exercise.source === "custom").length} ${t("labels.exercises").toLowerCase()}`;
+  els.historyCount.textContent = `${state.workouts.length} ${t("labels.trainingCount").toLowerCase()}`;
+}
+
+function renderExerciseList() {
+  const filtered = state.exercises.filter((exercise) => {
+    const matchesSearch =
+      !state.search ||
+      String(exercise.name || "").toLowerCase().includes(state.search) ||
+      String(exercise.muscleGroup || "").toLowerCase().includes(state.search);
+
+    if (!matchesSearch) {
+      return false;
+    }
+
+    if (state.search) {
+      return true;
+    }
+
+    return exercise.source === "custom";
+  });
+
+  if (!filtered.length) {
+    els.exerciseList.innerHTML = `
+      <div class="empty-state">
+        ${state.search ? t("labels.noExercisesSearch") : t("labels.noExercisesCustom")}
+      </div>
+    `;
+    return;
+  }
+
+  els.exerciseList.innerHTML = filtered
+    .map(
+      (exercise) => `
+        <article class="exercise-card ${exercise.source === "custom" ? "custom" : "seed"}">
+          <div class="exercise-image">
+            <img src="${getExerciseImage(exercise)}" alt="${escapeHtml(exercise.name || "Oefening")}">
+          </div>
+          <div class="card-body">
+            <div class="card-head">
+              <div>
+                <h3>${escapeHtml(exercise.name)}</h3>
+                <p class="card-subtitle">${escapeHtml(exercise.muscleGroup || t("labels.muscleGroup"))}</p>
+              </div>
+              <button class="button primary" type="button" data-action="add-exercise" data-exercise-id="${exercise.id}">${t("buttons.addExercise")}</button>
+            </div>
+            <p>${exercise.source === "custom" ? t("labels.customExercise") : t("labels.standardExercise")}</p>
+          </div>
+        </article>
+      `
+    )
+    .join("");
 }
 
 function renderStats() {
@@ -406,13 +698,13 @@ function renderStats() {
   const latestWorkout = [...state.workouts].sort((a, b) => compareDates(b.date, a.date) || compareIso(b.updatedAt, a.updatedAt))[0];
 
   const cards = [
-    { label: "Trainingen", value: workoutsCount.toString(), hint: "Opgeslagen in deze browser" },
-    { label: "Sets", value: setCount.toString(), hint: "Totaal gelogde sets" },
-    { label: "Volume", value: formatNumber(totalVolume), hint: "Reps x gewicht" },
+    { label: t("labels.trainingCount"), value: workoutsCount.toString(), hint: t("labels.workoutCountHint") },
+    { label: t("labels.setCount"), value: setCount.toString(), hint: t("labels.setCountHint") },
+    { label: t("labels.volume"), value: formatNumber(totalVolume), hint: t("labels.volumeHint") },
     {
-      label: "Intensity",
+      label: t("labels.intensity"),
       value: avgIntensity ? avgIntensity.toFixed(1) : "-",
-      hint: latestWorkout ? `Laatste training ${compactDateFormatter.format(new Date(latestWorkout.date))}` : "Nog geen training",
+      hint: latestWorkout ? t("labels.latestWorkout", { date: formatDate(latestWorkout.date, "compact") }) : t("labels.noLatestWorkout"),
     },
   ];
 
@@ -429,73 +721,29 @@ function renderStats() {
     .join("");
 }
 
-function renderExerciseList() {
-  const filtered = state.exercises.filter((exercise) => {
-    if (!state.search) {
-      return true;
-    }
-
-    return (
-      String(exercise.name || "").toLowerCase().includes(state.search) ||
-      String(exercise.muscleGroup || "").toLowerCase().includes(state.search)
-    );
-  });
-
-  if (!filtered.length) {
-    els.exerciseList.innerHTML = `
-      <div class="empty-state">
-        Geen oefening gevonden. Probeer een andere zoekterm of voeg een custom oefening toe.
-      </div>
-    `;
-    return;
-  }
-
-  els.exerciseList.innerHTML = filtered
-    .map(
-      (exercise) => `
-        <article class="exercise-card">
-          <div class="exercise-image">
-            <img src="${getExerciseImage(exercise)}" alt="${escapeHtml(exercise.name || "Oefening")}">
-          </div>
-          <div class="card-body">
-            <div class="card-head">
-              <div>
-                <h3>${escapeHtml(exercise.name)}</h3>
-                <p class="card-subtitle">${escapeHtml(exercise.muscleGroup || "Spiergroep onbekend")}</p>
-              </div>
-              <button class="button primary" type="button" data-action="add-exercise" data-exercise-id="${exercise.id}">Toevoegen</button>
-            </div>
-            <p>${exercise.source === "custom" ? "Custom oefening" : "Standaard oefening"}</p>
-          </div>
-        </article>
-      `
-    )
-    .join("");
-}
-
 function renderActiveWorkout() {
   const workout = getActiveWorkout();
   if (!workout) {
-    els.workoutHeading.textContent = "Geen actieve training";
+    els.workoutHeading.textContent = t("labels.noActiveWorkout");
     els.activeExercises.innerHTML = `
       <div class="empty-state">
-        <strong>Er is nog geen training geopend.</strong>
-        <p class="card-hint">Start een nieuwe training of open een eerdere uit de geschiedenis.</p>
+        <strong>${t("labels.noActiveWorkout")}</strong>
+        <p class="card-hint">${t("labels.noActiveWorkoutHint")}</p>
       </div>
     `;
     fillWorkoutFields(null);
     return;
   }
 
-  els.workoutHeading.textContent = workout.title || "Training";
+  els.workoutHeading.textContent = workout.title || t("labels.workout");
   fillWorkoutFields(workout);
 
   const exerciseIds = Array.isArray(workout.exerciseIds) ? workout.exerciseIds : [];
   if (!exerciseIds.length) {
     els.activeExercises.innerHTML = `
       <div class="empty-state">
-        <strong>Voeg een oefening toe om te beginnen.</strong>
-        <p class="card-hint">Gebruik de bibliotheek links om je workout op te bouwen.</p>
+        <strong>${t("labels.noWorkoutExercises")}</strong>
+        <p class="card-hint">${t("labels.noWorkoutExercisesHint")}</p>
       </div>
     `;
     return;
@@ -507,7 +755,7 @@ function renderActiveWorkout() {
       if (!exercise) {
         return `
           <article class="workout-exercise">
-            <strong>Oefening niet gevonden</strong>
+            <strong>${t("labels.notFound")}</strong>
           </article>
         `;
       }
@@ -523,14 +771,14 @@ function renderActiveWorkout() {
               <div class="card-head">
                 <div>
                   <h3>${escapeHtml(exercise.name)}</h3>
-                  <p class="meta">${escapeHtml(exercise.muscleGroup || "Spiergroep onbekend")}</p>
+                  <p class="meta">${escapeHtml(exercise.muscleGroup || t("labels.muscleGroup"))}</p>
                 </div>
               </div>
-              <p class="card-hint">${sets.length ? `${sets.length} sets gelogd` : "Nog geen sets gelogd"}</p>
+              <p class="card-hint">${sets.length ? `${sets.length} ${t("labels.setsLogged")}` : t("labels.noSets")}</p>
             </div>
             <div class="panel-actions">
-              <button class="button secondary" type="button" data-action="add-set" data-workout-id="${workout.id}" data-exercise-id="${exercise.id}">+ Set</button>
-              <button class="button ghost danger" type="button" data-action="remove-exercise" data-workout-id="${workout.id}" data-exercise-id="${exercise.id}">Verwijderen</button>
+              <button class="button secondary" type="button" data-action="add-set" data-workout-id="${workout.id}" data-exercise-id="${exercise.id}">${t("buttons.addSet")}</button>
+              <button class="button ghost danger" type="button" data-action="remove-exercise" data-workout-id="${workout.id}" data-exercise-id="${exercise.id}">${t("buttons.removeExercise")}</button>
             </div>
           </div>
 
@@ -540,10 +788,10 @@ function renderActiveWorkout() {
             </div>
             <div class="card-body">
               <div class="tag-row">
-                <span class="tag">${escapeHtml(exercise.muscleGroup || "Spiergroep onbekend")}</span>
-                <span class="tag">${exercise.source === "custom" ? "Custom" : "Standaard"}</span>
+                <span class="tag">${escapeHtml(exercise.muscleGroup || t("labels.muscleGroup"))}</span>
+                <span class="tag">${exercise.source === "custom" ? t("labels.customExercise") : t("labels.standardExercise")}</span>
               </div>
-              <p>${escapeHtml(exercise.name)} is klaar om te loggen. Voeg sets, reps, gewicht en intensity toe.</p>
+              <p>${t("labels.readyToLog", { name: escapeHtml(exercise.name) })}</p>
             </div>
           </div>
 
@@ -551,11 +799,11 @@ function renderActiveWorkout() {
             <table class="set-table">
               <thead>
                 <tr>
-                  <th>Set</th>
-                  <th>Reps</th>
-                  <th>Gewicht</th>
-                  <th>Intensity</th>
-                  <th>Notities</th>
+                  <th>${t("labels.setCount")}</th>
+                  <th>${t("labels.reps")}</th>
+                  <th>${t("labels.weight")}</th>
+                  <th>${t("labels.intensity")}</th>
+                  <th>${t("labels.notes")}</th>
                   <th></th>
                 </tr>
               </thead>
@@ -636,7 +884,7 @@ function renderSetRows(workoutId, exerciseId, sets) {
 function renderHistory() {
   if (!state.workouts.length) {
     els.historyList.innerHTML = `
-      <div class="history-empty">Nog geen trainingen opgeslagen.</div>
+      <div class="history-empty">${t("labels.noWorkouts")}</div>
     `;
     return;
   }
@@ -652,18 +900,19 @@ function renderHistory() {
         <article class="history-card ${isActive ? "active" : ""}">
           <div class="history-top">
             <div>
-              <h3>${escapeHtml(workout.title || "Training")}</h3>
-              <p class="card-subtitle">${dateFormatter.format(new Date(workout.date))}</p>
+              <h3>${escapeHtml(workout.title || t("labels.workout"))}</h3>
+              <p class="card-subtitle">${formatDate(workout.date, "full")}</p>
             </div>
-            <span class="status-pill soft">${workout.status === "completed" ? "Voltooid" : "Draft"}</span>
+            <span class="status-pill soft">${workout.status === "completed" ? t("labels.completed") : t("labels.draft")}</span>
           </div>
           <div class="history-meta">
-            <span>${exerciseCount} oefeningen</span>
-            <span>${setCount} sets</span>
+            <span>${exerciseCount} ${t("labels.exercises")}</span>
+            <span>${setCount} ${t("labels.setCount")}</span>
           </div>
-          <p class="card-hint">${escapeHtml(workout.notes || "Geen notities")}</p>
+          <p class="card-hint">${escapeHtml(workout.notes || t("labels.noNotes"))}</p>
           <div class="history-actions">
-            <button class="button secondary" type="button" data-action="open-workout" data-workout-id="${workout.id}">Openen</button>
+            <button class="button secondary" type="button" data-action="open-workout" data-workout-id="${workout.id}">${t("buttons.openWorkout")}</button>
+            <button class="button ghost danger" type="button" data-action="delete-workout" data-workout-id="${workout.id}">${t("buttons.deleteWorkout")}</button>
           </div>
         </article>
       `;
@@ -676,14 +925,14 @@ function fillWorkoutFields(workout) {
     els.workoutTitle.value = "";
     els.workoutDate.value = todayIso();
     els.workoutNotes.value = "";
-    els.completeWorkoutBtn.textContent = "Afronden";
+    els.completeWorkoutBtn.textContent = t("buttons.completeWorkout");
     return;
   }
 
   els.workoutTitle.value = workout.title || "";
   els.workoutDate.value = workout.date || todayIso();
   els.workoutNotes.value = workout.notes || "";
-  els.completeWorkoutBtn.textContent = workout.status === "completed" ? "Heropen" : "Afronden";
+  els.completeWorkoutBtn.textContent = workout.status === "completed" ? t("buttons.reopenWorkout") : t("buttons.completeWorkout");
 }
 
 async function updateWorkoutField(field, value) {
@@ -695,12 +944,12 @@ async function updateWorkoutField(field, value) {
   const patch = { [field]: value, updatedAt: new Date().toISOString() };
   await updateWorkoutRecord(workout.id, patch);
   if (field === "title") {
-    els.workoutHeading.textContent = value || "Training";
+    els.workoutHeading.textContent = value || t("labels.workout");
   }
 
   renderStats();
   renderHistory();
-  setSaveStatus("Training opgeslagen");
+  setSaveStatus(t("labels.workoutSaved"));
 }
 
 async function addExerciseToWorkout(workoutId, exerciseId) {
@@ -742,6 +991,21 @@ async function removeExerciseFromWorkout(workoutId, exerciseId) {
 
   const entries = state.sets.filter((entry) => entry.workoutId === workoutId && entry.exerciseId === exerciseId);
   await deleteMany(STORE_SETS, entries.map((entry) => entry.id));
+}
+
+async function removeWorkoutRecord(workoutId) {
+  if (!workoutId) {
+    return;
+  }
+
+  const workout = state.workouts.find((item) => item.id === workoutId);
+  if (!workout) {
+    return;
+  }
+
+  const entries = state.sets.filter((entry) => entry.workoutId === workoutId);
+  await deleteMany(STORE_SETS, entries.map((entry) => entry.id));
+  await deleteRecord(STORE_WORKOUTS, workoutId);
 }
 
 async function deleteSet(setId) {
@@ -804,7 +1068,7 @@ async function updateWorkoutRecord(workoutId, patch) {
 
 async function duplicateWorkout(workout) {
   const copy = await createWorkoutRecord({
-    title: `${workout.title || "Training"} - kopie`,
+    title: `${workout.title || t("labels.workout")}${t("labels.copySuffix")}`,
     date: todayIso(),
     notes: workout.notes || "",
     status: "draft",
@@ -844,10 +1108,19 @@ function createOptimisticSetRow(setNumber) {
   return { setNumber, reps: "", weight: "", intensity: "", notes: "" };
 }
 
+function findExerciseByName(name) {
+  const normalizedName = normalizeText(name);
+  if (!normalizedName) {
+    return null;
+  }
+
+  return state.exercises.find((exercise) => normalizeText(exercise.name) === normalizedName) || null;
+}
+
 function makeFreshWorkoutData() {
   const date = todayIso();
   return {
-    title: `Training - ${compactDateFormatter.format(new Date(date))}`,
+    title: `${t("labels.defaultWorkoutPrefix")} - ${formatDate(date, "compact")}`,
     date,
     notes: "",
     status: "draft",
@@ -866,7 +1139,8 @@ function todayIso() {
 }
 
 function formatNumber(value) {
-  return new Intl.NumberFormat("nl-NL", {
+  const locale = state.lang === "en" ? "en-US" : "nl-NL";
+  return new Intl.NumberFormat(locale, {
     maximumFractionDigits: 0,
   }).format(Math.round(value));
 }
@@ -876,6 +1150,12 @@ function safeNumber(value) {
   return Number.isFinite(number) ? number : 0;
 }
 
+function normalizeText(value) {
+  return String(value || "")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
 function normalizeNumericInput(value) {
   if (value === "") {
     return "";
@@ -883,6 +1163,116 @@ function normalizeNumericInput(value) {
 
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : "";
+}
+
+function loadLanguage() {
+  const stored = window.localStorage.getItem(LANG_STORAGE_KEY);
+  return stored === "en" ? "en" : DEFAULT_LANG;
+}
+
+function setLanguage(lang) {
+  state.lang = lang === "en" ? "en" : DEFAULT_LANG;
+  window.localStorage.setItem(LANG_STORAGE_KEY, state.lang);
+  applyTranslations();
+  renderAll();
+  setSaveStatus(t("labels.dataSaved"));
+}
+
+function t(path, vars = {}) {
+  const parts = String(path).split(".");
+  let value = I18N[state.lang] || I18N[DEFAULT_LANG];
+
+  for (const part of parts) {
+    value = value?.[part];
+  }
+
+  const fallback = parts.reduce((acc, part) => acc?.[part], I18N[DEFAULT_LANG]);
+  const text = typeof value === "string" ? value : typeof fallback === "string" ? fallback : path;
+
+  return text.replace(/\{(\w+)\}/g, (_, key) => String(vars[key] ?? ""));
+}
+
+function formatDate(dateValue, variant = "full") {
+  const locale = state.lang === "en" ? "en-US" : "nl-NL";
+  const options =
+    variant === "compact"
+      ? { day: "numeric", month: "short" }
+      : { day: "numeric", month: "short", year: "numeric" };
+
+  return new Intl.DateTimeFormat(locale, options).format(new Date(dateValue));
+}
+
+function applyTranslations() {
+  document.documentElement.lang = state.lang;
+  document.title = t("meta.title");
+
+  const description = document.querySelector('meta[name="description"]');
+  if (description) {
+    description.content = t("meta.description");
+  }
+
+  if (els.appHeading) els.appHeading.textContent = t("hero.title");
+  if (els.heroCopy) els.heroCopy.textContent = t("hero.copy");
+  if (els.newWorkoutBtn) els.newWorkoutBtn.textContent = t("buttons.newWorkout");
+  if (els.exportJsonBtn) els.exportJsonBtn.textContent = t("buttons.exportJson");
+  if (els.exportCsvBtn) els.exportCsvBtn.textContent = t("buttons.exportCsv");
+  if (els.duplicateWorkoutBtn) els.duplicateWorkoutBtn.textContent = t("buttons.duplicateWorkout");
+  if (els.exerciseSearch) els.exerciseSearch.placeholder = state.lang === "en" ? "e.g. bench press" : "Bijv. bench press";
+  if (els.exerciseName) els.exerciseName.placeholder = state.lang === "en" ? "e.g. Bulgarian Split Squat" : "Bijv. Bulgarian Split Squat";
+  if (els.exerciseGroup) els.exerciseGroup.placeholder = state.lang === "en" ? "e.g. Legs" : "Bijv. Legs";
+  if (els.workoutNotes) {
+    els.workoutNotes.placeholder =
+      state.lang === "en" ? "How did the workout feel? Focus points?" : "Hoe voelde de training? Focuspunten?";
+  }
+  if (els.exerciseForm) {
+    const submit = els.exerciseForm.querySelector('button[type="submit"]');
+    if (submit) submit.textContent = t("buttons.addExercise");
+  }
+  if (els.workoutHeading && !getActiveWorkout()) {
+    els.workoutHeading.textContent = t("labels.noActiveWorkout");
+  }
+  if (els.completeWorkoutBtn) {
+    const workout = getActiveWorkout();
+    els.completeWorkoutBtn.textContent = workout?.status === "completed" ? t("buttons.reopenWorkout") : t("buttons.completeWorkout");
+  }
+  if (els.scrollLibraryBtn) els.scrollLibraryBtn.textContent = t("buttons.goToExercises");
+  if (els.importJsonBtn) els.importJsonBtn.textContent = t("buttons.importJson");
+  if (els.resetDataBtn) els.resetDataBtn.textContent = t("buttons.resetAll");
+  if (els.languageButtons.length) {
+    for (const button of els.languageButtons) {
+      const isActive = button.dataset.langChoice === state.lang;
+      button.classList.toggle("active", isActive);
+      button.setAttribute("aria-pressed", isActive ? "true" : "false");
+    }
+  }
+
+  const elements = {
+    "[data-i18n='labels.saved']": t("labels.saved"),
+    "[data-i18n='labels.language']": t("labels.language"),
+    "[data-i18n='status.offline']": t("labels.offline"),
+    "[data-i18n='status.browserDb']": t("labels.browserDb"),
+    "[data-i18n='section.exercises']": t("labels.exercises"),
+    "[data-i18n='section.library']": t("labels.library"),
+    "[data-i18n='field.search']": t("labels.search"),
+    "[data-i18n='field.newExercise']": t("labels.newExercise"),
+    "[data-i18n='field.muscleGroup']": t("labels.muscleGroup"),
+    "[data-i18n='section.activeWorkout']": t("labels.activeWorkout"),
+    "[data-i18n='field.title']": t("labels.title"),
+    "[data-i18n='field.date']": t("labels.date"),
+    "[data-i18n='field.workoutNotes']": t("labels.workoutNotes"),
+    "[data-i18n='section.logbook']": t("labels.logbook"),
+    "[data-i18n='section.history']": t("labels.history"),
+    "[data-i18n='section.recentWorkouts']": t("labels.recentWorkouts"),
+    "[data-i18n='section.backup']": t("labels.backup"),
+    "[data-i18n='labels.libraryHelp']": t("labels.libraryHelp"),
+    "[data-i18n='labels.backupHelp']": t("labels.backupHelp"),
+  };
+
+  for (const [selector, text] of Object.entries(elements)) {
+    for (const element of document.querySelectorAll(selector)) {
+      element.textContent = text;
+    }
+  }
 }
 
 function pickAccent(text) {
@@ -972,7 +1362,7 @@ function setSaveStatus(text) {
   els.saveStatus.style.color = "var(--text)";
   window.clearTimeout(state.saving);
   state.saving = window.setTimeout(() => {
-    els.saveStatus.textContent = "Lokaal opgeslagen";
+    els.saveStatus.textContent = t("labels.dataSaved");
   }, 1600);
 }
 
@@ -986,7 +1376,7 @@ async function exportJson() {
   };
 
   downloadFile(`fitness-dagboek-${todayIso()}.json`, JSON.stringify(payload, null, 2), "application/json");
-  setSaveStatus("JSON geexporteerd");
+  setSaveStatus(t("labels.exportJsonDone"));
 }
 
 async function exportCsv() {
@@ -1018,7 +1408,7 @@ async function exportCsv() {
 
   const csv = rows.map((row) => row.map(csvCell).join(",")).join("\n");
   downloadFile(`fitness-dagboek-${todayIso()}.csv`, csv, "text/csv");
-  setSaveStatus("CSV geexporteerd");
+  setSaveStatus(t("labels.exportCsvDone"));
 }
 
 async function handleImport(event) {
@@ -1033,11 +1423,11 @@ async function handleImport(event) {
   try {
     payload = JSON.parse(text);
   } catch {
-    alert("Dit lijkt geen geldige JSON-backup.");
+    alert(state.lang === "en" ? "This does not look like a valid JSON backup." : "Dit lijkt geen geldige JSON-backup.");
     return;
   }
 
-  const confirmed = confirm("Importeren vervangt de huidige lokale data. Weet je zeker dat je door wilt gaan?");
+  const confirmed = confirm(state.lang === "en" ? "Importing will replace the current local data. Are you sure you want to continue?" : "Importeren vervangt de huidige lokale data. Weet je zeker dat je door wilt gaan?");
   if (!confirmed) {
     return;
   }
@@ -1058,7 +1448,7 @@ async function handleImport(event) {
   }
 
   await refresh();
-  setSaveStatus("Import voltooid");
+  setSaveStatus(t("labels.importDone"));
   event.target.value = "";
 }
 
@@ -1167,4 +1557,3 @@ function registerServiceWorker() {
     });
   });
 }
-

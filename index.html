@@ -18,25 +18,30 @@
     <header class="hero">
       <div class="hero-bar">
         <div>
-          <p class="eyebrow">Privé fitness tracker</p>
-          <h1>Fitness Dagboek</h1>
-          <p class="hero-copy">
+          <p class="eyebrow" data-i18n="hero.eyebrow">Privé fitness tracker</p>
+          <h1 id="app-heading">Fitness Dagboek</h1>
+          <p class="hero-copy" id="hero-copy">
             Log je workouts, bewaar per oefening sets, reps, gewicht, intensity en notities, en houd je progressie
             lokaal bij in de browser.
           </p>
         </div>
 
         <div class="hero-actions">
-          <button class="button primary" id="new-workout-btn" type="button">Nieuwe training</button>
-          <button class="button secondary" id="export-json-btn" type="button">Export JSON</button>
-          <button class="button secondary" id="export-csv-btn" type="button">Export CSV</button>
+          <button class="button primary" id="new-workout-btn" type="button" data-i18n="buttons.newWorkout">Nieuwe training</button>
+          <button class="button secondary" id="export-json-btn" type="button" data-i18n="buttons.exportJson">Export JSON</button>
+          <button class="button secondary" id="export-csv-btn" type="button" data-i18n="buttons.exportCsv">Export CSV</button>
+          <div class="language-toggle" aria-label="Language selector">
+            <span class="panel-note language-label" data-i18n="labels.language">Taal</span>
+            <button class="button secondary language-option" type="button" data-lang-choice="nl">NL</button>
+            <button class="button secondary language-option" type="button" data-lang-choice="en">EN</button>
+          </div>
         </div>
       </div>
 
       <div class="status-row">
-        <span class="status-pill" id="save-status">Lokaal opgeslagen</span>
-        <span class="status-pill soft">Offline-ready</span>
-        <span class="status-pill soft">Browser database</span>
+        <span class="status-pill" id="save-status" data-i18n="labels.saved">Lokaal opgeslagen</span>
+        <span class="status-pill soft" data-i18n="status.offline">Offline-ready</span>
+        <span class="status-pill soft" data-i18n="status.browserDb">Browser database</span>
       </div>
 
       <section class="stats-grid" id="stats-grid" aria-label="Overzicht"></section>
@@ -46,27 +51,27 @@
       <aside class="panel library-panel">
         <div class="panel-head">
           <div>
-            <p class="section-label">Oefeningen</p>
-            <h2>Bibliotheek</h2>
+            <p class="section-label" data-i18n="section.exercises">Oefeningen</p>
+            <h2 data-i18n="section.library">Bibliotheek</h2>
           </div>
           <span class="panel-note" id="exercise-count"></span>
         </div>
 
         <label class="field">
-          <span>Zoeken</span>
+          <span data-i18n="field.search">Zoeken</span>
           <input id="exercise-search" type="search" placeholder="Bijv. bench press">
         </label>
 
         <form id="exercise-form" class="mini-form">
           <label class="field">
-            <span>Nieuwe oefening</span>
+            <span data-i18n="field.newExercise">Nieuwe oefening</span>
             <input id="exercise-name" type="text" placeholder="Bijv. Bulgarian Split Squat" maxlength="50">
           </label>
           <label class="field">
-            <span>Spiergroep</span>
+            <span data-i18n="field.muscleGroup">Spiergroep</span>
             <input id="exercise-group" type="text" placeholder="Bijv. Legs" maxlength="32">
           </label>
-          <button class="button primary" type="submit">Toevoegen</button>
+          <button class="button primary" type="submit" data-i18n="buttons.addExercise">Toevoegen</button>
         </form>
 
         <div id="exercise-list" class="exercise-list" aria-live="polite"></div>
@@ -75,36 +80,36 @@
       <section class="panel workout-panel">
         <div class="panel-head">
           <div>
-            <p class="section-label">Actieve training</p>
+            <p class="section-label" data-i18n="section.activeWorkout">Actieve training</p>
             <h2 id="workout-heading">Training</h2>
           </div>
           <div class="panel-actions">
-            <button class="button secondary" id="complete-workout-btn" type="button">Afronden</button>
-            <button class="button secondary" id="duplicate-workout-btn" type="button">Kopieer</button>
+            <button class="button secondary" id="complete-workout-btn" type="button" data-i18n="buttons.completeWorkout">Afronden</button>
+            <button class="button secondary" id="duplicate-workout-btn" type="button" data-i18n="buttons.duplicateWorkout">Kopieer</button>
           </div>
         </div>
 
         <div class="workout-meta">
           <label class="field">
-            <span>Titel</span>
+            <span data-i18n="field.title">Titel</span>
             <input id="workout-title" type="text" maxlength="60">
           </label>
           <label class="field">
-            <span>Datum</span>
+            <span data-i18n="field.date">Datum</span>
             <input id="workout-date" type="date">
           </label>
           <label class="field field-wide">
-            <span>Workout notities</span>
+            <span data-i18n="field.workoutNotes">Workout notities</span>
             <textarea id="workout-notes" rows="3" placeholder="Hoe voelde de training? Focuspunten?"></textarea>
           </label>
         </div>
 
         <div class="workout-toolbar">
           <div>
-            <p class="section-label">Logboek</p>
-            <p class="muted">Klik in de bibliotheek op een oefening om die toe te voegen aan de training.</p>
+            <p class="section-label" data-i18n="section.logbook">Logboek</p>
+            <p class="muted" data-i18n="labels.libraryHelp">Klik in de bibliotheek op een oefening om die toe te voegen aan de training.</p>
           </div>
-          <button class="button secondary" id="scroll-library-btn" type="button">Naar oefeningen</button>
+          <button class="button secondary" id="scroll-library-btn" type="button" data-i18n="buttons.goToExercises">Naar oefeningen</button>
         </div>
 
         <div id="active-exercises" class="active-exercises"></div>
@@ -113,8 +118,8 @@
       <aside class="panel history-panel">
         <div class="panel-head">
           <div>
-            <p class="section-label">Geschiedenis</p>
-            <h2>Recente trainingen</h2>
+            <p class="section-label" data-i18n="section.history">Geschiedenis</p>
+            <h2 data-i18n="section.recentWorkouts">Recente trainingen</h2>
           </div>
           <span class="panel-note" id="history-count"></span>
         </div>
@@ -122,13 +127,13 @@
         <div id="history-list" class="history-list"></div>
 
         <div class="backup-box">
-          <p class="section-label">Backup</p>
-          <p class="muted">
+          <p class="section-label" data-i18n="section.backup">Backup</p>
+          <p class="muted" data-i18n="labels.backupHelp">
             Je data blijft lokaal in de browser. Exporteren is slim als extra veiligheidsnet.
           </p>
           <div class="backup-actions">
-            <button class="button secondary" id="import-json-btn" type="button">Import JSON</button>
-            <button class="button ghost danger" id="reset-data-btn" type="button">Reset alles</button>
+            <button class="button secondary" id="import-json-btn" type="button" data-i18n="buttons.importJson">Import JSON</button>
+            <button class="button ghost danger" id="reset-data-btn" type="button" data-i18n="buttons.resetAll">Reset alles</button>
           </div>
           <input id="import-file" type="file" accept="application/json" hidden>
         </div>

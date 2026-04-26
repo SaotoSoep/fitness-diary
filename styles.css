@@ -175,6 +175,22 @@ h2 {
   gap: 12px;
 }
 
+.language-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.language-label {
+  margin: 0;
+}
+
+.language-option.active {
+  border-color: rgba(126, 224, 197, 0.38);
+  background: rgba(126, 224, 197, 0.12);
+}
+
 .button {
   display: inline-flex;
   align-items: center;
@@ -392,6 +408,15 @@ h2 {
   display: grid;
   gap: 8px;
   align-content: start;
+}
+
+.exercise-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 2px;
 }
 
 .card-body p,

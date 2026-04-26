@@ -5,7 +5,7 @@ Deze map bevat een kleine offline-first webapp voor het loggen van trainingen.
 ## Wat zit erin
 
 - workouts met titel, datum en notities
-- oefeningen met afbeelding en spiergroep
+- standaard- en custom oefeningen met afbeelding en spiergroep
 - sets met reps, gewicht, intensity en notities
 - lokale opslag via IndexedDB
 - export naar JSON en CSV
