@@ -1,0 +1,17 @@
+{
+  "name": "Fitness Dagboek",
+  "short_name": "FitDagboek",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#08111f",
+  "theme_color": "#0f172a",
+  "description": "Privé fitness logboek voor workouts, sets, reps, gewicht, intensity en notities.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

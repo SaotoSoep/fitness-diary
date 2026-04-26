@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Fitness Dagboek">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#7ee0c5"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="64" y="64" width="384" height="384" rx="84" fill="rgba(255,255,255,0.08)"/>
+  <circle cx="156" cy="156" r="36" fill="rgba(255,255,255,0.18)"/>
+  <circle cx="356" cy="348" r="42" fill="rgba(255,255,255,0.12)"/>
+  <path d="M126 292c0-14 11-25 25-25h45v-58c0-15 12-27 27-27h16c15 0 27 12 27 27v58h46v-58c0-15 12-27 27-27h16c15 0 27 12 27 27v58h45c14 0 25 11 25 25s-11 25-25 25h-45v58c0 15-12 27-27 27h-16c-15 0-27-12-27-27v-58h-46v58c0 15-12 27-27 27h-16c-15 0-27-12-27-27v-58h-45c-14 0-25-11-25-25Z" fill="#061019"/>
+  <path d="M182 118h148c8 0 14 6 14 14s-6 14-14 14H182c-8 0-14-6-14-14s6-14 14-14Z" fill="rgba(245,247,251,0.92)"/>
+</svg>

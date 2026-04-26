@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <meta
+    name="description"
+    content="Fitness Dagboek - een privé webapp om workouts, sets, reps, gewicht, intensity en notities bij te houden."
+  >
+  <title>Fitness Dagboek</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-bar">
+        <div>
+          <p class="eyebrow">Privé fitness tracker</p>
+          <h1>Fitness Dagboek</h1>
+          <p class="hero-copy">
+            Log je workouts, bewaar per oefening sets, reps, gewicht, intensity en notities, en houd je progressie
+            lokaal bij in de browser.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <button class="button primary" id="new-workout-btn" type="button">Nieuwe training</button>
+          <button class="button secondary" id="export-json-btn" type="button">Export JSON</button>
+          <button class="button secondary" id="export-csv-btn" type="button">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="status-row">
+        <span class="status-pill" id="save-status">Lokaal opgeslagen</span>
+        <span class="status-pill soft">Offline-ready</span>
+        <span class="status-pill soft">Browser database</span>
+      </div>
+
+      <section class="stats-grid" id="stats-grid" aria-label="Overzicht"></section>
+    </header>
+
+    <main class="dashboard">
+      <aside class="panel library-panel">
+        <div class="panel-head">
+          <div>
+            <p class="section-label">Oefeningen</p>
+            <h2>Bibliotheek</h2>
+          </div>
+          <span class="panel-note" id="exercise-count"></span>
+        </div>
+
+        <label class="field">
+          <span>Zoeken</span>
+          <input id="exercise-search" type="search" placeholder="Bijv. bench press">
+        </label>
+
+        <form id="exercise-form" class="mini-form">
+          <label class="field">
+            <span>Nieuwe oefening</span>
+            <input id="exercise-name" type="text" placeholder="Bijv. Bulgarian Split Squat" maxlength="50">
+          </label>
+          <label class="field">
+            <span>Spiergroep</span>
+            <input id="exercise-group" type="text" placeholder="Bijv. Legs" maxlength="32">
+          </label>
+          <button class="button primary" type="submit">Toevoegen</button>
+        </form>
+
+        <div id="exercise-list" class="exercise-list" aria-live="polite"></div>
+      </aside>
+
+      <section class="panel workout-panel">
+        <div class="panel-head">
+          <div>
+            <p class="section-label">Actieve training</p>
+            <h2 id="workout-heading">Training</h2>
+          </div>
+          <div class="panel-actions">
+            <button class="button secondary" id="complete-workout-btn" type="button">Afronden</button>
+            <button class="button secondary" id="duplicate-workout-btn" type="button">Kopieer</button>
+          </div>
+        </div>
+
+        <div class="workout-meta">
+          <label class="field">
+            <span>Titel</span>
+            <input id="workout-title" type="text" maxlength="60">
+          </label>
+          <label class="field">
+            <span>Datum</span>
+            <input id="workout-date" type="date">
+          </label>
+          <label class="field field-wide">
+            <span>Workout notities</span>
+            <textarea id="workout-notes" rows="3" placeholder="Hoe voelde de training? Focuspunten?"></textarea>
+          </label>
+        </div>
+
+        <div class="workout-toolbar">
+          <div>
+            <p class="section-label">Logboek</p>
+            <p class="muted">Klik in de bibliotheek op een oefening om die toe te voegen aan de training.</p>
+          </div>
+          <button class="button secondary" id="scroll-library-btn" type="button">Naar oefeningen</button>
+        </div>
+
+        <div id="active-exercises" class="active-exercises"></div>
+      </section>
+
+      <aside class="panel history-panel">
+        <div class="panel-head">
+          <div>
+            <p class="section-label">Geschiedenis</p>
+            <h2>Recente trainingen</h2>
+          </div>
+          <span class="panel-note" id="history-count"></span>
+        </div>
+
+        <div id="history-list" class="history-list"></div>
+
+        <div class="backup-box">
+          <p class="section-label">Backup</p>
+          <p class="muted">
+            Je data blijft lokaal in de browser. Exporteren is slim als extra veiligheidsnet.
+          </p>
+          <div class="backup-actions">
+            <button class="button secondary" id="import-json-btn" type="button">Import JSON</button>
+            <button class="button ghost danger" id="reset-data-btn" type="button">Reset alles</button>
+          </div>
+          <input id="import-file" type="file" accept="application/json" hidden>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
