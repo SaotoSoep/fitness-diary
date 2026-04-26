@@ -827,8 +827,8 @@ function renderSetRows(workoutId, exerciseId, sets) {
 
       return `
         <tr>
-          <td><strong>${setNumber}</strong></td>
-          <td>
+          <td class="set-cell set-cell-index" data-label="${escapeHtml(t("labels.setCount"))}"><strong>${setNumber}</strong></td>
+          <td class="set-cell" data-label="${escapeHtml(t("labels.reps"))}">
             <input
               type="number"
               min="0"
@@ -839,7 +839,7 @@ function renderSetRows(workoutId, exerciseId, sets) {
               data-set-field="reps"
             >
           </td>
-          <td>
+          <td class="set-cell" data-label="${escapeHtml(t("labels.weight"))}">
             <input
               type="number"
               min="0"
@@ -850,7 +850,7 @@ function renderSetRows(workoutId, exerciseId, sets) {
               data-set-field="weight"
             >
           </td>
-          <td>
+          <td class="set-cell" data-label="${escapeHtml(t("labels.intensity"))}">
             <input
               type="number"
               min="0"
@@ -862,7 +862,7 @@ function renderSetRows(workoutId, exerciseId, sets) {
               data-set-field="intensity"
             >
           </td>
-          <td>
+          <td class="set-cell set-cell-notes" data-label="${escapeHtml(t("labels.notes"))}">
             <textarea
               rows="1"
               placeholder="Bijv. zwaar maar strak"
@@ -870,7 +870,7 @@ function renderSetRows(workoutId, exerciseId, sets) {
               data-set-field="notes"
             >${escapeHtml(entry.notes ?? "")}</textarea>
           </td>
-          <td>
+          <td class="set-cell set-cell-actions" data-label="">
             <div class="set-actions">
               <button class="icon-button" type="button" data-action="delete-set" data-set-id="${setId}" aria-label="Set verwijderen">&times;</button>
             </div>
@@ -1393,7 +1393,7 @@ async function exportCsv() {
       const exercise = exerciseLookup.get(entry.exerciseId) || {};
       return [
         workout.title || "",
-        workout.date || "",
+        formatCsvDate(workout.date),
         workout.status || "",
         exercise.name || "",
         exercise.muscleGroup || "",
@@ -1468,6 +1468,23 @@ function csvCell(value) {
     return `"${text.replaceAll('"', '""')}"`;
   }
   return text;
+}
+
+function formatCsvDate(dateValue) {
+  if (!dateValue) {
+    return "";
+  }
+
+  const date = new Date(dateValue);
+  if (Number.isNaN(date.getTime())) {
+    return "";
+  }
+
+  return new Intl.DateTimeFormat("nl-NL", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  }).format(date);
 }
 
 async function clearAllData() {
