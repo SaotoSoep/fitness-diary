@@ -20,20 +20,28 @@
         <div>
           <p class="eyebrow" data-i18n="hero.eyebrow">Privé fitness tracker</p>
           <h1 id="app-heading">Fitness Dagboek</h1>
-          <p class="hero-copy" id="hero-copy">
-            Log je workouts, bewaar per oefening sets, reps, gewicht, intensity en notities, en houd je progressie
-            lokaal bij in de browser.
-          </p>
         </div>
 
         <div class="hero-actions">
           <button class="button primary" id="new-workout-btn" type="button" data-i18n="buttons.newWorkout">Nieuwe training</button>
-          <button class="button secondary" id="export-json-btn" type="button" data-i18n="buttons.exportJson">Export JSON</button>
-          <button class="button secondary" id="export-csv-btn" type="button" data-i18n="buttons.exportCsv">Export CSV</button>
-          <div class="language-toggle" aria-label="Language selector">
-            <span class="panel-note language-label" data-i18n="labels.language">Taal</span>
-            <button class="button secondary language-option" type="button" data-lang-choice="nl">NL</button>
-            <button class="button secondary language-option" type="button" data-lang-choice="en">EN</button>
+
+          <div class="hero-export-actions" aria-label="Export opties">
+            <button class="button secondary" id="export-json-btn" type="button" data-i18n="buttons.exportJson">Export JSON</button>
+            <button class="button secondary" id="export-csv-btn" type="button" data-i18n="buttons.exportCsv">Export CSV</button>
+            <button class="button secondary" id="export-excel-btn" type="button" data-i18n="buttons.exportExcel">Export Excel</button>
+          </div>
+
+          <div class="hero-preferences">
+            <div class="theme-toggle" aria-label="Theme selector">
+              <span class="panel-note theme-label" data-i18n="labels.theme">Thema</span>
+              <button class="button secondary theme-option" type="button" data-theme-choice="light">Licht</button>
+              <button class="button secondary theme-option" type="button" data-theme-choice="dark">Donker</button>
+            </div>
+            <div class="language-toggle" aria-label="Language selector">
+              <span class="panel-note language-label" data-i18n="labels.language">Taal</span>
+              <button class="button secondary language-option" type="button" data-lang-choice="nl">NL</button>
+              <button class="button secondary language-option" type="button" data-lang-choice="en">EN</button>
+            </div>
           </div>
         </div>
       </div>
@@ -48,7 +56,7 @@
     </header>
 
     <main class="dashboard">
-      <aside class="panel library-panel">
+      <aside class="panel library-panel" data-mobile-panel="library">
         <div class="panel-head">
           <div>
             <p class="section-label" data-i18n="section.exercises">Oefeningen</p>
@@ -77,19 +85,47 @@
         <div id="exercise-list" class="exercise-list" aria-live="polite"></div>
       </aside>
 
-      <section class="panel workout-panel">
+      <section class="panel workout-panel" data-mobile-panel="workout">
         <div class="panel-head">
           <div>
             <p class="section-label" data-i18n="section.activeWorkout">Actieve training</p>
             <h2 id="workout-heading">Training</h2>
           </div>
           <div class="panel-actions">
-            <button class="button secondary" id="complete-workout-btn" type="button" data-i18n="buttons.completeWorkout">Afronden</button>
-            <button class="button secondary" id="duplicate-workout-btn" type="button" data-i18n="buttons.duplicateWorkout">Kopieer</button>
+            <button class="button secondary complete-action-button" id="complete-workout-btn" type="button" data-i18n="buttons.completeWorkout">Afronden</button>
+            <button class="button secondary subtle-action-button" id="duplicate-workout-btn" type="button" data-i18n="buttons.duplicateWorkout">Kopieer</button>
           </div>
         </div>
 
-        <div class="workout-meta">
+        <div class="active-workouts-bar">
+          <div>
+            <p class="section-label" data-i18n="section.activeWorkouts">Actieve trainingen</p>
+            <p class="muted" data-i18n="labels.activeWorkoutHint">Houd maximaal twee open trainingen tegelijk bij.</p>
+          </div>
+          <div class="panel-actions">
+            <span class="panel-note" id="active-workout-count"></span>
+            <button class="button secondary" id="add-current-workout-btn" type="button" data-i18n="buttons.addCurrentWorkout">Voeg huidige training toe</button>
+          </div>
+        </div>
+
+        <div id="active-workout-switcher" class="active-workout-switcher" aria-live="polite"></div>
+
+        <div class="mobile-workout-summary" id="mobile-workout-summary" aria-live="polite"></div>
+
+        <div class="workout-meta-shell">
+          <div class="workout-meta-top">
+            <div>
+              <p class="section-label" data-i18n="section.workoutDetails">Workout details</p>
+              <p class="muted" id="workout-meta-summary"></p>
+            </div>
+            <button class="button secondary mobile-meta-toggle" id="workout-meta-toggle" type="button" data-i18n="buttons.showDetails">Meer details</button>
+          </div>
+
+          <div class="workout-meta" id="workout-meta-fields">
+          <label class="field">
+            <span data-i18n="field.personName">Persoon</span>
+            <input id="workout-person-name" type="text" maxlength="40">
+          </label>
           <label class="field">
             <span data-i18n="field.title">Titel</span>
             <input id="workout-title" type="text" maxlength="60">
@@ -102,20 +138,59 @@
             <span data-i18n="field.workoutNotes">Workout notities</span>
             <textarea id="workout-notes" rows="3" placeholder="Hoe voelde de training? Focuspunten?"></textarea>
           </label>
-        </div>
-
-        <div class="workout-toolbar">
-          <div>
-            <p class="section-label" data-i18n="section.logbook">Logboek</p>
-            <p class="muted" data-i18n="labels.libraryHelp">Klik in de bibliotheek op een oefening om die toe te voegen aan de training.</p>
           </div>
-          <button class="button secondary" id="scroll-library-btn" type="button" data-i18n="buttons.goToExercises">Naar oefeningen</button>
         </div>
 
-        <div id="active-exercises" class="active-exercises"></div>
+        <div class="logbook-shell" id="logbook-shell">
+          <div class="workout-toolbar">
+            <div>
+              <p class="section-label" data-i18n="section.logbook">Logboek</p>
+              <p class="muted" data-i18n="labels.libraryHelp">Klik in de bibliotheek op een oefening om die toe te voegen aan de training.</p>
+            </div>
+            <button class="button secondary" id="scroll-library-btn" type="button" data-i18n="buttons.goToExercises">Naar oefeningen</button>
+          </div>
+
+          <div class="logbook-section" id="quick-add-section">
+            <div class="logbook-section-head">
+              <div>
+                <p class="section-label" data-i18n="section.quickAdd">Snel toevoegen</p>
+                <p class="muted" data-i18n="labels.quickAddHelp">Zoek een bestaande oefening of maak direct een nieuwe aan zonder de training-tab te verlaten.</p>
+              </div>
+              <button class="button secondary" id="quick-add-toggle" type="button" data-i18n="buttons.hideQuickAdd">Verberg toevoegen</button>
+            </div>
+
+            <div class="quick-add-shell" id="quick-add-content">
+              <form id="quick-exercise-form" class="mini-form quick-add-form">
+                <label class="field">
+                  <span data-i18n="field.quickExerciseName">Oefening toevoegen</span>
+                  <input id="quick-exercise-name" type="text" placeholder="Zoek of maak een oefening" maxlength="50">
+                </label>
+                <label class="field">
+                  <span data-i18n="field.quickMuscleGroup">Spiergroep voor nieuwe oefening</span>
+                  <input id="quick-exercise-group" type="text" placeholder="Alleen nodig bij nieuwe oefening" maxlength="32">
+                </label>
+                <button class="button primary" type="submit" data-i18n="buttons.addExerciseInline">Direct toevoegen</button>
+              </form>
+
+              <div id="quick-exercise-results" class="quick-exercise-results" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="logbook-section" id="exercise-list-section">
+            <div class="logbook-section-head">
+              <div>
+                <p class="section-label" data-i18n="section.exerciseList">Oefenlijst</p>
+                <p class="muted" data-i18n="labels.exerciseListHelp">Je oefeningen en sets voor deze training staan hieronder.</p>
+              </div>
+              <button class="button secondary" id="exercise-list-toggle" type="button" data-i18n="buttons.hideExerciseList">Verberg lijst</button>
+            </div>
+
+            <div id="active-exercises" class="active-exercises"></div>
+          </div>
+        </div>
       </section>
 
-      <aside class="panel history-panel">
+      <aside class="panel history-panel" data-mobile-panel="history">
         <div class="panel-head">
           <div>
             <p class="section-label" data-i18n="section.history">Geschiedenis</p>
@@ -139,6 +214,18 @@
         </div>
       </aside>
     </main>
+
+    <nav class="mobile-tabbar" aria-label="Mobile navigation">
+      <button class="mobile-tab-button" type="button" data-mobile-tab="workout" data-i18n="nav.training">Training</button>
+      <button class="mobile-tab-button" type="button" data-mobile-tab="library" data-i18n="nav.exercises">Oefeningen</button>
+      <button class="mobile-tab-button" type="button" data-mobile-tab="history" data-i18n="nav.history">Geschiedenis</button>
+    </nav>
+
+    <div class="mobile-actionbar" id="mobile-actionbar" aria-label="Workout acties">
+      <button class="mobile-action-button" id="mobile-add-exercise-btn" type="button" data-i18n="buttons.mobileAddExercise">+ Oefening</button>
+      <button class="mobile-action-button primary" id="mobile-add-set-btn" type="button" data-i18n="buttons.mobileAddSet">+ Set</button>
+      <button class="mobile-action-button" id="mobile-switch-workout-btn" type="button" data-i18n="buttons.mobileSwitchWorkout">Wissel persoon</button>
+    </div>
   </div>
 
   <script src="script.js"></script>

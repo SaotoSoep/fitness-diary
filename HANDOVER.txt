@@ -1,0 +1,246 @@
+FITNESS DIARY HANDOVER
+Updated: 2026-05-18
+Repo: /Users/rislysoedirman/Documents/Codex/Repos/fitness-diary
+Live site: https://fitness-diary-app.netlify.app
+Latest known successful deploy: 6a09cf21e06e85961b40255b (2026-05-17, status ready)
+
+1. Project goal
+Goal:
+- Build a fast, mobile-friendly fitness diary that is practical to use during workouts.
+- Support logging for up to 2 active workouts at once.
+- Keep the app simple, private, and fast to operate on mobile.
+
+Core user problem:
+- Current data is stored only in the browser, so workouts can be lost if browser data is cleared.
+- Mobile logging needed major UX improvements to be usable in the gym.
+
+Intended MVP scope:
+- Static frontend hosted on Netlify.
+- Secure login and online storage via Supabase.
+- Users can save, reopen, and sync workouts across devices.
+- Existing exportable data must also exist in or be derivable from the database.
+
+2. Current state
+Already built:
+- Offline-first static web app using IndexedDB.
+- Workouts with title, date, notes, person name.
+- Exercise library with default and custom exercises.
+- Sets with reps, weight, intensity, notes.
+- 2 active workouts at once.
+- Workout switcher.
+- Mobile sticky action bar and mobile workout summary.
+- Quick add in Training tab.
+- Expand/collapse for exercises, quick add, and exercise list.
+- Compact mobile set cards.
+- JSON, CSV, and Excel export.
+- Workout notes included in export.
+- Theme toggle (light default, dark optional).
+- NL/EN language toggle.
+- Mobile top section heavily compacted and polished.
+- Stats overview compacted to a single mobile strip.
+
+What works:
+- App runs locally as a static site.
+- Live Netlify site was deployed from the latest local state on 2026-05-17.
+- Mobile UX is much better than the original MVP.
+- Input focus/render bug on exercise cards was fixed by limiting selection behavior to the exercise header instead of the full card.
+
+Incomplete:
+- No backend yet.
+- No login/auth yet.
+- No cloud/database sync yet.
+- No automated tests.
+- No formal build/deploy script in repo.
+
+Known bugs / limitations:
+- Data is still browser-local only.
+- README is outdated and does not reflect newer features such as Excel export, theme/language toggle, and major mobile UX work.
+- Running from file:// can behave differently than localhost for service worker/PWA behavior and can cause confusion during UI verification.
+- Netlify deploy plugin returns an npx command, but npx is not available in this environment.
+
+3. Repository structure
+Important files:
+- index.html
+  Main app structure and UI layout.
+- script.js
+  Entire app logic: IndexedDB, state, rendering, i18n, theme, exports, active workout logic, mobile behavior.
+- styles.css
+  Entire visual system and responsive/mobile layout.
+- manifest.webmanifest
+  PWA metadata.
+- sw.js
+  Service worker registration target for basic offline/PWA support.
+- README.md
+  Basic project summary; currently stale.
+- icon.svg
+  App icon.
+
+Safe to ignore for now:
+- manifest.webmanifest
+- sw.js
+- icon.svg
+These matter for PWA polish, not for the next backend MVP step.
+
+4. Technical decisions
+Current stack:
+- Plain HTML/CSS/JavaScript.
+- IndexedDB for local storage.
+- localStorage for theme/language preference keys.
+- Static hosting on Netlify.
+- No framework, no package.json, no build tooling.
+
+Important implementation choices:
+- Storage keys in script.js:
+  - THEME_STORAGE_KEY = "fitness-dagboek-theme"
+  - LANG_STORAGE_KEY = "fitness-dagboek-lang"
+- Max 2 active workouts:
+  - MAX_ACTIVE_WORKOUTS = 2
+- Default theme is light.
+- Exports supported: JSON, CSV, Excel.
+- App is intentionally single-file-ish in logic: most behavior lives in script.js.
+
+Backend direction already chosen:
+- Preferred MVP: Netlify frontend + Supabase Auth + Supabase Database.
+- Netlify Functions are optional later, not the primary MVP path.
+- Security by design is required:
+  - secure auth
+  - row-level access control
+  - no trusting client-only authorization
+- All currently exportable data must exist in or be derivable from the cloud data model.
+
+Assumptions:
+- Single-user/private use first.
+- No social login needed for phase 1.
+- Offline can remain partially local first, then sync to cloud.
+
+5. Setup and run instructions
+Install:
+- No install step required right now.
+
+Run locally:
+- Preferred:
+  - cd /Users/rislysoedirman/Documents/Codex/Repos/fitness-diary
+  - python3 -m http.server 4173
+  - Open http://127.0.0.1:4173
+- Basic static open:
+  - open index.html
+  This is fine for quick inspection, but localhost is better for service worker/PWA-related behavior.
+
+Test:
+- No automated test suite exists.
+- Manual testing only.
+
+Build:
+- No build step.
+
+Environment variables:
+- None currently required.
+- Supabase env vars are not implemented yet.
+
+Local caveats:
+- npx is not available in this environment.
+- Use localhost rather than file:// when validating final responsive behavior.
+
+6. Pending work
+Prioritized backlog:
+1. Design secure phase-1 backend/storage architecture in final detail.
+2. Implement Supabase auth.
+3. Implement Supabase relational schema and access rules.
+4. Add cloud save/load and migration from browser-local data.
+5. Update export/import flows to work cleanly with cloud-backed data.
+
+Clear next tasks when resumed:
+Task 1: Finalize DB access/security design
+- Expected files:
+  - likely new docs/sql files, possibly HANDOVER.txt update
+  - ClickUp subtask 4 context is relevant
+- Acceptance:
+  - row-level security approach defined
+  - table ownership rules defined
+  - no unresolved ambiguity about who can read/write what
+
+Task 2: Add Supabase schema for MVP
+- Expected files:
+  - new SQL/schema file(s), likely new folder such as supabase/ or docs/
+- Acceptance:
+  - tables defined for workouts, exercises, workout_exercises, sets
+  - user_id included where needed
+  - schema can represent everything currently exportable
+
+Task 3: Add auth integration to frontend
+- Expected files:
+  - script.js
+  - index.html
+  - possibly new JS helper/module if code is split
+- Acceptance:
+  - user can sign up, log in, log out
+  - app can restore session
+  - UI clearly shows logged-in vs logged-out state
+
+Task 4: Add cloud persistence + migration
+- Expected files:
+  - script.js
+  - index.html
+  - possibly new storage/auth helper files
+- Acceptance:
+  - cloud data loads after login
+  - saves persist online
+  - existing local data can be migrated once without losing workouts
+
+Task 5: Validate export parity against cloud data
+- Expected files:
+  - script.js
+  - README.md
+- Acceptance:
+  - JSON/CSV/Excel exports still contain the full expected dataset
+  - workout notes and related records still export correctly after cloud migration
+
+7. Risks and open questions
+Technical risks:
+- script.js is large and central; backend integration without splitting responsibilities may become messy.
+- IndexedDB-to-cloud migration can duplicate or overwrite data if not carefully designed.
+- Export parity must be preserved during schema design.
+- Direct frontend-to-Supabase integration must be secured with correct row-level security.
+
+Product risks:
+- If auth adds too much friction, the app may become less convenient in the gym.
+- If sync behavior is unclear, users may not trust whether a workout is truly saved.
+
+Open questions for later:
+- Should login be email/password only, or should magic link be considered?
+- Should local-first remain as a permanent offline cache, or only as migration/fallback?
+- How should multi-device conflict behavior work if two sessions edit the same workout?
+
+8. Git status
+Current uncommitted changes:
+- Modified:
+  - index.html
+  - script.js
+  - styles.css
+- Main local work in those files includes:
+  - mobile UX polish
+  - theme/language controls
+  - Excel export
+  - 2 active workouts support
+  - compact stats strip
+  - hero cleanup
+  - sticky mobile controls
+  - visual refinements in light/dark theme
+
+Diff summary:
+- 3 files changed
+- 2256 insertions
+- 163 deletions
+
+Latest meaningful commits:
+- 66cc5b5 add language toggle
+- d23ce9a Initial fitness diary MVP
+
+Recommendation before pausing:
+- Yes: commit the current working tree, including this HANDOVER.txt.
+- Reason: the live deploy already contains uncommitted local work, so Git history is behind reality.
+
+9. Resume prompt
+Use this in a new Codex session:
+
+"Resume the fitness-diary project from /Users/rislysoedirman/Documents/Codex/Repos/fitness-diary. First read /Users/rislysoedirman/Documents/Codex/Repos/fitness-diary/HANDOVER.txt and use it as the primary context. Do not re-scan the whole repo unless needed. The app is a plain HTML/CSS/JS fitness diary hosted on Netlify, currently using IndexedDB/localStorage, with recent mobile UX improvements already built and deployed. The next priority is phase-1 backend planning/implementation for secure online storage via Supabase while preserving export parity for JSON/CSV/Excel. Also check git status before making changes because there are local modifications that may not be committed yet."
